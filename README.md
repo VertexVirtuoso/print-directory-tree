@@ -16,6 +16,21 @@ A simple Python tool to visualize directory structures in a beautiful tree forma
 
 ## Installation
 
+### Quick Setup (Windows)
+
+For Windows users, we provide convenient batch files:
+
+```cmd
+# Clone the repository
+git clone <repository-url>
+cd print_folder_structure
+
+# Run the setup script (installs uv if needed and sets up everything)
+setup.bat
+```
+
+### Manual Setup (All Platforms)
+
 This project uses [uv](https://docs.astral.sh/uv/) for dependency management. First, make sure you have uv installed:
 
 ```bash
@@ -30,7 +45,8 @@ Then install the project:
 git clone <repository-url>
 cd print_folder_structure
 
-# Install dependencies and the package
+# Create virtual environment and install
+uv venv
 uv pip install -e .
 ```
 
@@ -40,11 +56,24 @@ uv pip install -e .
 
 The tool provides multiple convenient launchers:
 
-```bash
+**Windows (using batch files):**
+```cmd
 # Short and sweet (recommended)
+pfs.bat .
+
+# Interactive with help
+tree.bat .
+
+# Without arguments shows interactive menu
+tree.bat
+```
+
+**All platforms (after installation):**
+```bash
+# Short and sweet (recommended)  
 pfs .
 
-# Alternative short form  
+# Alternative short form
 tree .
 
 # Full name
@@ -53,12 +82,28 @@ print-folder-structure .
 
 ### Basic Usage
 
+**Windows:**
+```cmd
+# Print structure of current directory
+pfs.bat .
+
+# Print structure of specific directory  
+pfs.bat C:\path\to\directory
+
+# Limit depth (great for large projects)
+pfs.bat . -d 3
+
+# Interactive mode with prompts
+tree.bat
+```
+
+**Unix/Linux/macOS:**
 ```bash
 # Print structure of current directory
 pfs .
 
 # Print structure of specific directory
-pfs /path/to/directory
+pfs /path/to/directory  
 
 # Limit depth (great for large projects)
 pfs . -d 3
